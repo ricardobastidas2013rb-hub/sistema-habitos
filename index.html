@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B0D12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ARISE | Habit & Performance OS</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #0B0D12;
+      --surface-card: #141821;
+      --surface-elevated: #1B202C;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent-primary: #38BDF8;
+      --accent-indigo: #818CF8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: #06070A;
+      color: #F8FAFC;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Contenedor tipo App Móvil Moderna */
+    .app-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 80% 35% at 50% -5%, rgba(56, 189, 248, 0.11), transparent),
+        radial-gradient(ellipse 60% 30% at 85% 15%, rgba(129, 140, 248, 0.07), transparent);
+      position: relative;
+      padding-bottom: 104px;
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.85);
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    /* Tarjetas Elevadas Estilo Linear / Apple Fitness */
+    .modern-card {
+      background: linear-gradient(180deg, rgba(24, 29, 40, 0.92) 0%, rgba(18, 22, 31, 0.96) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(16px);
+    }
+
+    .modern-subcard {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modern-subcard:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.11);
+    }
+
+    /* Botones Modernos */
+    .btn-primary {
+      background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+      color: #FFFFFF;
+      font-weight: 600;
+      box-shadow: 0 8px 20px -6px rgba(14, 165, 233, 0.5);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #0B0D12;
+      font-weight: 700;
+      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-amber:active {
+      transform: scale(0.97);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #E2E8F0;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.96);
+    }
+
+    /* Animación Toast Estilo Dynamic Island */
+    @keyframes pillSlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.94);
+      }
+      12% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      88% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-12px) scale(0.96);
+      }
+    }
+
+    .island-toast {
+      animation: pillSlideDown 3.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes subtleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .greed-aura {
+      box-shadow: 0 0 24px -4px rgba(168, 85, 247, 0.35), 0 0 12px -2px rgba(244, 63, 94, 0.25);
+    }
+
+    /* Scrollbar limpia */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell flex flex-col">
+
+    <!-- ========================================================= -->
+    <!-- BARRA SUPERIOR MINIMALISTA                                -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-30 bg-[#0B0D12]/85 backdrop-blur-xl border-b border-white/[0.06] px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Selector de Cuenta / Cazador Activo -->
+      <button onclick="openModal('modal-accounts')" class="flex items-center gap-2.5 bg-white/[0.05] hover:bg-white/[0.08] border border-white/[0.08] rounded-full pl-1.5 pr-3 py-1 transition-all active:scale-95">
+        <div id="header-avatar" class="w-7 h-7 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-xs font-bold text-white shadow-inner">
+          R
+        </div>
+        <div class="text-left leading-tight">
+          <div class="flex items-center gap-1">
+            <span id="header-player-name" class="text-xs font-semibold text-white">Ricardo</span>
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <div class="text-[10px] text-sky-400 font-medium">Nv. <span id="header-level">1</span> · Rango <span id="header-rank">E</span></div>
+        </div>
+      </button>
+
+      <!-- Chips de Oro y Controles Rápidos -->
+      <div class="flex items-center gap-1.5">
+        <!-- Chip Oro -->
+        <button onclick="switchTab('shop')" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/20 text-amber-300 text-xs font-semibold hover:bg-amber-500/15 transition">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="header-gold">50</span>
+        </button>
+
+        <!-- Simular Nuevo Día -->
+        <button onclick="simulateNewDay()" title="Simular cierre del día (00:00)" class="px-2.5 py-1.5 rounded-full bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.08] text-[11px] font-medium text-slate-300 transition active:scale-95">
+          +1 Día
+        </button>
+
+        <!-- Ajustes -->
+        <button onclick="openModal('modal-settings')" title="Ajustes y Respaldo" class="p-2 rounded-full bg-white/[0.05] hover:bg-white/[0.09] border border-white/[0.08] text-slate-300 transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- NOTIFICACIONES ESTILO DYNAMIC ISLAND -->
+    <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[420px] pointer-events-none flex flex-col items-center gap-2"></div>
+
+    <!-- ========================================================= -->
+    <!-- CONTENIDO PRINCIPAL                                       -->
+    <!-- ========================================================= -->
+    <main class="flex-1 px-4 pt-3.5 pb-6 space-y-4">
+
+      <!-- TARJETA ALTER EGO: GREED (SIEMPRE ACCESIBLE Y LIMPIA) -->
+      <div class="modern-card p-3.5 relative overflow-hidden">
+        <div class="flex items-start gap-3">
+          <!-- Avatar Vectorial Estilizado de Greed -->
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-purple-600/30 via-rose-500/20 to-slate-900 border border-purple-400/30 greed-aura flex items-center justify-center shrink-0 relative">
+            <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="14" fill="#13111C" stroke="url(#greedGrad)" stroke-width="1.5"/>
+              <!-- Ojos afilados estilo Greed -->
+              <path d="M10 15.5L15.5 17.2L11.2 18.2L10 15.5Z" fill="#F43F5E"/>
+              <path d="M26 15.5L20.5 17.2L24.8 18.2L26 15.5Z" fill="#F43F5E"/>
+              <!-- Sonrisa confiada -->
+              <path d="M12.5 22.5C15 24.8 21 24.8 23.5 22.5" stroke="#E2E8F0" stroke-width="1.6" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="greedGrad" x1="4" y1="4" x2="32" y2="32">
+                  <stop stop-color="#C084FC"/>
+                  <stop offset="1" stop-color="#F43F5E"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-rose-500 border-2 border-[#141821]"></span>
+          </div>
+
+          <!-- Mensaje Reactivo de Greed -->
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-white font-display">Greed</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-purple-500/15 text-purple-300 font-medium">Alter Ego</span>
+              </div>
+
+              <!-- Chip Desafío Relámpago 3m -->
+              <button id="btn-blitz" onclick="triggerBlitzChallenge()" class="px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-[11px] font-semibold flex items-center gap-1 transition active:scale-95">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/></svg>
+                <span id="blitz-btn-label">Reto 3m</span>
+              </button>
+            </div>
+
+            <p id="greed-quote" class="text-xs text-slate-300 leading-relaxed">
+              "¿Vas a quedarte mirando la pantalla o vas a demostrar por qué dices querer mejorar? Empieza ya."
+            </p>
+          </div>
+        </div>
+
+        <!-- Barra Activa de Desafío Relámpago (oculta hasta activarse) -->
+        <div id="blitz-active-bar" class="hidden mt-3 pt-3 border-t border-white/[0.07] flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] uppercase tracking-wider font-bold text-rose-400">Desafío Relámpago</span>
+              <span id="blitz-timer" class="text-xs font-mono font-bold text-white bg-rose-500/20 px-1.5 py-0.5 rounded">03:00</span>
+            </div>
+            <div id="blitz-task-text" class="text-xs font-medium text-slate-200 truncate mt-0.5">35 sentadillas explosivas ahora</div>
+          </div>
+          <button onclick="completeBlitzChallenge()" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold shrink-0 hover:bg-emerald-400 transition active:scale-95">
+            ¡Hecho!
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 1: HOY (MISIONES DIARIAS Y METAS)                 -->
+      <!-- ========================================================= -->
+      <section id="tab-today" class="space-y-4">
+        <!-- Resumen del Día + Anillo de Progreso -->
+        <div class="modern-card p-4">
+          <div class="flex items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="text-xs font-medium text-slate-400" id="today-date-label">Hoy</div>
+              <h1 class="text-xl font-bold text-white font-display">Enfoque Diario</h1>
+              <div class="flex items-center gap-2 pt-1">
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
+                  🔥 <span id="today-streak">0</span> días racha
+                </span>
+                <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-300 bg-white/[0.05] px-2.5 py-0.5 rounded-full">
+                  ⏳ <span id="midnight-timer" class="font-mono">00:00:00</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Anillo Circular Estilo Apple Fitness -->
+            <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+              <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="26" stroke="rgba(255,255,255,0.08)" stroke-width="6" fill="none"/>
+                <circle id="daily-ring-circle" cx="32" cy="32" r="26" stroke="url(#ringGrad)" stroke-width="6" stroke-linecap="round" fill="none" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-500"/>
+                <defs>
+                  <linearGradient id="ringGrad" x1="0" y1="0" x2="64" y2="64">
+                    <stop stop-color="#38BDF8"/>
+                    <stop offset="1" stop-color="#818CF8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="daily-ring-pct" class="text-xs font-bold text-white font-display">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alerta sutil de penalización -->
+          <div class="mt-3.5 px-3 py-2 rounded-xl bg-rose-500/[0.07] border border-rose-500/15 flex items-center justify-between text-[11px] text-rose-200/90">
+            <span>Completa tus hábitos antes de medianoche para proteger tu racha.</span>
+            <span id="daily-fraction" class="font-semibold text-white shrink-0 ml-2">0/5</span>
+          </div>
+        </div>
+
+        <!-- Lista de Hábitos Diarios -->
+        <div class="modern-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-bold text-white font-display">Hábitos Diarios</h2>
+            <button onclick="openNewQuestModal('daily')" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1">
+              <span>+</span> Nuevo
+            </button>
+          </div>
+
+          <div id="daily-quests-list" class="space-y-2.5">
+            <!-- Renderizado dinámico -->
+          </div>
+
+          <!-- Cofre / Recompensa al 100% -->
+          <div id="daily-chest-container" class="hidden pt-1">
+            <button onclick="claimDailyChest()" class="w-full py-3.5 px-4 rounded-2xl btn-amber text-xs font-bold flex items-center justify-center gap-2 shadow-lg">
+              <span>✨</span>
+              <span>Reclamar Bono de Día Perfecto (+60 EXP · +50 Oro)</span>
+            </button>
+          </div>
+
+          <div id="daily-chest-claimed" class="hidden py-2.5 px-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-medium text-center">
+            ✓ Bono de día perfecto reclamado. ¡Sigue así!
+          </div>
+        </div>
+
+        <!-- Metas Secundarias / Hitos -->
+        <div class="modern-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white font-display">Objetivos Semanales</h2>
+              <p class="text-[11px] text-slate-400">Hitos de mayor impacto sin reinicio diario</p>
+            </div>
+            <button onclick="openNewQuestModal('side')" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1">
+              <span>+</span> Meta
+            </button>
+          </div>
+
+          <div id="side-quests-list" class="space-y-2.5">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 2: PROGRESO (ESTADO, NIVEL Y STATS)              -->
+      <!-- ========================================================= -->
+      <section id="tab-progress" class="hidden space-y-4">
+        <!-- Tarjeta de Perfil y Nivel -->
+        <div class="modern-card p-5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h2 id="profile-name" class="text-xl font-extrabold text-white font-display truncate">Ricardo</h2>
+                <button onclick="editPlayerName()" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/5" title="Editar nombre">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                </button>
+              </div>
+              <p id="profile-title" class="text-xs font-medium text-sky-400 mt-0.5">El que da el primer paso</p>
+              <div class="flex items-center gap-2 mt-3">
+                <span class="px-2.5 py-1 rounded-full bg-white/[0.05] text-xs font-semibold text-slate-200">
+                  Nivel <span id="profile-level" class="text-white font-bold">1</span>
+                </span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-xs font-semibold text-emerald-300">
+                  🔥 <span id="profile-streak">0</span>d
+                </span>
+              </div>
+            </div>
+
+            <!-- Insignia de Rango Moderna -->
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-400/30 flex flex-col items-center justify-center shrink-0">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Rango</span>
+              <span id="profile-rank" class="text-2xl font-extrabold font-display text-sky-300 leading-tight">E</span>
+            </div>
+          </div>
+
+          <!-- Barra de Experiencia -->
+          <div class="mt-5">
+            <div class="flex justify-between items-center text-xs mb-1.5">
+              <span class="font-medium text-slate-400">Progreso de Nivel</span>
+              <span class="font-semibold text-slate-200"><span id="profile-exp">0</span> / <span id="profile-exp-req">100</span> EXP</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/[0.06] rounded-full overflow-hidden">
+              <div id="exp-bar" class="h-full bg-gradient-to-r from-sky-400 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gráfico Radar de Atributos -->
+        <div class="modern-card p-4">
+          <div class="flex items-center justify-between mb-1">
+            <h3 class="text-sm font-bold text-white font-display">Balance de Atributos</h3>
+            <span class="text-[11px] text-slate-400">5 Dimensiones</span>
+          </div>
+          <div class="w-full flex justify-center items-center py-1">
+            <canvas id="radar-canvas" class="w-full max-w-[280px] h-[235px]"></canvas>
+          </div>
+        </div>
+
+        <!-- Desglose de Atributos + Puntos Libres -->
+        <div class="modern-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white font-display">Estadísticas Base</h3>
+            <span id="points-badge" class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/[0.08] text-xs font-semibold text-slate-300">
+              Puntos libres: <span id="stat-points" class="text-amber-300 font-bold">0</span>
+            </span>
+          </div>
+
+          <div id="stats-list" class="space-y-2.5">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 3: CALENDARIO (MAPA DE CALOR Y HISTORIAL)         -->
+      <!-- ========================================================= -->
+      <section id="tab-calendar" class="hidden space-y-4">
+        <div class="modern-card p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white font-display">Historial de Constancia</h2>
+              <p class="text-xs text-slate-400" id="calendar-month-label">Diciembre 2026</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button onclick="changeCalendarMonth(-1)" class="p-2 rounded-xl btn-ghost text-xs">‹</button>
+              <button onclick="changeCalendarMonth(1)" class="p-2 rounded-xl btn-ghost text-xs">›</button>
+            </div>
+          </div>
+
+          <!-- Cabecera días de la semana -->
+          <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold text-slate-500">
+            <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
+          </div>
+
+          <!-- Cuadrícula del Calendario -->
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5">
+            <!-- Renderizado dinámico -->
+          </div>
+
+          <!-- Leyenda limpia -->
+          <div class="flex items-center justify-between pt-2 border-t border-white/[0.06] text-[11px] text-slate-400">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-sky-400"></span>
+              <span>100% Perfecto</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-sky-500/35"></span>
+              <span>Parcial</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-sm bg-rose-500/45"></span>
+              <span>Fallido</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspector del Día Seleccionado -->
+        <div id="calendar-day-detail" class="modern-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 id="selected-day-title" class="text-sm font-bold text-white font-display">Detalle del día</h3>
+            <span id="selected-day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-slate-300">Sin registro</span>
+          </div>
+          <p id="selected-day-greed" class="text-xs text-purple-300/90 italic bg-purple-500/[0.07] border border-purple-500/15 rounded-xl p-2.5">
+            "Toca cualquier día marcado en el calendario para revisar tu rendimiento."
+          </p>
+          <div id="selected-day-tasks" class="space-y-1.5 text-xs text-slate-300">
+            <!-- Tareas completadas ese día -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 4: GREMIO (AMIGOS, RANKING Y RAID GRUPAL)         -->
+      <!-- ========================================================= -->
+      <section id="tab-guild" class="hidden space-y-4">
+        <!-- Raid Cooperativa de Fin de Semana -->
+        <div class="modern-card p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full">Incursión Grupal</span>
+              <h2 class="text-base font-bold text-white font-display mt-1">Gólem de Obsidiana</h2>
+              <p class="text-xs text-slate-400">Cada hábito completado por el grupo reduce su energía.</p>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-bold text-amber-300">+300 Oro</div>
+              <div class="text-[10px] text-slate-400">Recompensa</div>
+            </div>
+          </div>
+
+          <!-- Barra de Vida del Jefe -->
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-slate-400 font-medium">Integridad del Jefe</span>
+              <span class="font-semibold text-white"><span id="boss-hp">1200</span> / <span id="boss-max-hp">1500</span> HP</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/[0.06] rounded-full overflow-hidden">
+              <div id="boss-hp-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-500" style="width: 80%"></div>
+            </div>
+          </div>
+
+          <!-- Feed Reciente de Ataques del Grupo -->
+          <div id="raid-feed" class="space-y-1.5 pt-1 max-h-28 overflow-y-auto text-[11px] text-slate-300">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+
+        <!-- Tabla de Clasificación del Gremio -->
+        <div class="modern-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-bold text-white font-display">Clasificación de Amigos</h2>
+              <p class="text-[11px] text-slate-400">Toca un perfil para comparar estadísticas o retar</p>
+            </div>
+            <button onclick="openModal('modal-accounts')" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-semibold">
+              + Amigo
+            </button>
+          </div>
+
+          <div id="leaderboard-list" class="space-y-2">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PESTAÑA 5: TIENDA DE RECOMPENSAS                          -->
+      <!-- ========================================================= -->
+      <section id="tab-shop" class="hidden space-y-4">
+        <div class="modern-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-white font-display">Recompensas Personales</h2>
+              <p class="text-xs text-slate-400">Canjea tu oro por descansos y gustos sin culpa</p>
+            </div>
+            <div class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/25 text-amber-300 text-xs font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="shop-gold-display">50</span>
+            </div>
+          </div>
+
+          <button onclick="openModal('modal-new-reward')" class="w-full py-2.5 rounded-xl btn-ghost text-xs font-semibold flex items-center justify-center gap-1.5">
+            <span>+</span> Añadir Recompensa Personalizada
+          </button>
+
+          <div id="shop-items-list" class="space-y-2.5 pt-1">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+
+        <!-- Historial de Canjes -->
+        <div class="modern-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white font-display">Historial de Canjes</h3>
+            <button onclick="clearHistory()" class="text-[11px] text-slate-400 hover:text-rose-400 transition">Limpiar</button>
+          </div>
+          <div id="purchase-history-list" class="space-y-1.5 text-xs text-slate-300 max-h-44 overflow-y-auto">
+            <!-- Renderizado dinámico -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- BARRA DE NAVEGACIÓN INFERIOR MODERNA (5 PESTAÑAS)         -->
+    <!-- ========================================================= -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 bg-[#0B0D12]/90 backdrop-blur-xl border-t border-white/[0.07] px-2 pt-2 pb-3 grid grid-cols-5 gap-1">
+      <button onclick="switchTab('today')" id="nav-today" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 text-sky-400 bg-sky-500/10 relative transition">
+        <span id="quest-dot" class="hidden absolute top-1.5 right-4 w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] font-semibold">Hoy</span>
+      </button>
+
+      <button onclick="switchTab('progress')" id="nav-progress" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-semibold">Progreso</span>
+      </button>
+
+      <button onclick="switchTab('calendar')" id="nav-calendar" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[10px] font-semibold">Rachas</span>
+      </button>
+
+      <button onclick="switchTab('guild')" id="nav-guild" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        <span class="text-[10px] font-semibold">Gremio</span>
+      </button>
+
+      <button onclick="switchTab('shop')" id="nav-shop" class="nav-btn py-1.5 rounded-2xl flex flex-col items-center justify-center gap-1 text-slate-400 hover:text-slate-200 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="text-[10px] font-semibold">Tienda</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODALES MODERNOS                                          -->
+  <!-- ========================================================= -->
+
+  <!-- MODAL: SELECTOR DE CUENTAS / CAZADORES DEMO -->
+  <div id="modal-accounts" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="modern-card w-full max-w-[420px] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-white font-display">Cuentas del Gremio</h3>
+          <p class="text-xs text-slate-400">Cambia de perfil para probar la interacción multijugador</p>
+        </div>
+        <button onclick="closeModal('modal-accounts')" class="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <div id="accounts-switcher-list" class="space-y-2 max-h-60 overflow-y-auto">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <form onsubmit="handleCreateAccount(event)" class="pt-3 border-t border-white/[0.08] flex gap-2">
+        <input id="new-account-name" type="text" required maxlength="18" placeholder="Nombre de nuevo amigo..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-sky-400" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl btn-primary text-xs">Crear</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: INSPECCIONAR AMIGO (COMPARAR STATS Y RETAR 1v1) -->
+  <div id="modal-inspect" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="modern-card w-full max-w-[420px] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="inspect-avatar" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-base font-bold text-white">V</div>
+          <div>
+            <h3 id="inspect-name" class="text-base font-bold text-white font-display">Valkyria</h3>
+            <p id="inspect-subtitle" class="text-xs text-sky-400">Nivel 12 · Rango C</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-inspect')" class="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <div id="inspect-stats-grid" class="grid grid-cols-5 gap-1.5 text-center">
+        <!-- Renderizado dinámico -->
+      </div>
+
+      <div class="modern-subcard p-3 text-xs text-slate-300 space-y-1">
+        <div class="font-semibold text-white">Actividad reciente</div>
+        <div id="inspect-activity" class="text-slate-400">Completó 4/5 hábitos hoy · Racha de 9 días</div>
+      </div>
+
+      <div id="inspect-actions" class="flex gap-2">
+        <button onclick="closeModal('modal-inspect')" class="flex-1 py-2.5 rounded-xl btn-ghost text-xs font-semibold">Cerrar</button>
+        <button id="btn-duel-friend" onclick="challengeFriend1v1()" class="flex-1 py-2.5 rounded-xl btn-primary text-xs">⚔️ Retar Duelo 1v1</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SUBIDA DE NIVEL -->
+  <div id="modal-levelup" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modern-card w-full max-w-[380px] p-6 text-center space-y-4 border-sky-400/30">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-500 flex items-center justify-center text-2xl shadow-lg shadow-sky-500/30">
+        ⬆️
+      </div>
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-400">Nuevo Hito Alcanzado</div>
+        <h2 id="levelup-new-lvl" class="text-3xl font-extrabold text-white font-display mt-1">Nivel 2</h2>
+        <p id="levelup-rank-msg" class="text-xs text-slate-300 mt-1">Rango E · El que da el primer paso</p>
+      </div>
+      <div class="modern-subcard p-3 text-xs text-slate-200">
+        Has desbloqueado <span id="levelup-points" class="text-amber-300 font-bold">+3 puntos</span> para mejorar tus atributos base.
+      </div>
+      <button onclick="closeModal('modal-levelup'); switchTab('progress');" class="w-full py-3 rounded-xl btn-primary text-xs">
+        Distribuir Puntos
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVO HÁBITO / META -->
+  <div id="modal-new-quest" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="modern-card w-full max-w-[410px] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white font-display">Nuevo Hábito</h3>
+        <button onclick="closeModal('modal-new-quest')" class="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <form onsubmit="handleAddQuest(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Descripción del hábito</label>
+          <input id="quest-title" type="text" required placeholder="Ej. Leer 20 páginas antes de dormir" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-sm focus:outline-none focus:border-sky-400" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Frecuencia</label>
+            <select id="quest-type" class="w-full px-3 py-2.5 rounded-xl bg-[#181D28] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-sky-400">
+              <option value="daily">Diario (00:00)</option>
+              <option value="side">Objetivo Semanal</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Atributo (+1)</label>
+            <select id="quest-stat" class="w-full px-3 py-2.5 rounded-xl bg-[#181D28] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-sky-400">
+              <option value="STR">STR · Fuerza</option>
+              <option value="AGI">AGI · Agilidad</option>
+              <option value="VIT">VIT · Vitalidad</option>
+              <option value="INT">INT · Inteligencia</option>
+              <option value="PER">PER · Percepción</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">EXP</label>
+            <input id="quest-exp" type="number" min="5" max="1000" value="35" required class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-sky-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Oro</label>
+            <input id="quest-gold" type="number" min="0" max="1000" value="20" required class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-sky-400" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeModal('modal-new-quest')" class="flex-1 py-2.5 rounded-xl btn-ghost text-xs font-semibold">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl btn-primary text-xs">Guardar Hábito</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NUEVA RECOMPENSA -->
+  <div id="modal-new-reward" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="modern-card w-full max-w-[400px] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white font-display">Nueva Recompensa</h3>
+        <button onclick="closeModal('modal-new-reward')" class="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <form onsubmit="handleAddReward(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Premio real</label>
+          <input id="reward-title" type="text" required placeholder="Ej. Café de especialidad o episodio de serie" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-sm focus:outline-none focus:border-amber-400" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Costo en Oro</label>
+            <input id="reward-cost" type="number" min="10" max="10000" value="150" required class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-amber-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Icono</label>
+            <input id="reward-icon" type="text" maxlength="4" value="☕" class="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-sm text-center focus:outline-none focus:border-amber-400" />
+          </div>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeModal('modal-new-reward')" class="flex-1 py-2.5 rounded-xl btn-ghost text-xs font-semibold">Cancelar</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl btn-amber text-xs">Crear Premio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITAR NOMBRE -->
+  <div id="modal-edit-name" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modern-card w-full max-w-[360px] p-5 space-y-4">
+      <h3 class="text-base font-bold text-white font-display">Editar Nombre</h3>
+      <input id="input-player-name" type="text" maxlength="20" class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.1] text-white text-sm focus:outline-none focus:border-sky-400" />
+      <div class="flex gap-2">
+        <button onclick="closeModal('modal-edit-name')" class="flex-1 py-2.5 rounded-xl btn-ghost text-xs font-semibold">Cancelar</button>
+        <button onclick="savePlayerName()" class="flex-1 py-2.5 rounded-xl btn-primary text-xs">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AJUSTES, SONIDO Y RESPALDO -->
+  <div id="modal-settings" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-end sm:items-center justify-center p-4">
+    <div class="modern-card w-full max-w-[410px] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white font-display">Ajustes</h3>
+        <button onclick="closeModal('modal-settings')" class="p-1.5 rounded-full bg-white/5 text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <!-- Toggle Sonido -->
+      <div class="modern-subcard p-3 flex items-center justify-between">
+        <div>
+          <div class="text-xs font-semibold text-white">Efectos de sonido sutiles</div>
+          <div class="text-[11px] text-slate-400">Feedback acústico al completar hábitos</div>
+        </div>
+        <button id="btn-sound-toggle" onclick="toggleSound()" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+          Activado
+        </button>
+      </div>
+
+      <!-- Respaldo JSON -->
+      <div class="space-y-2">
+        <div class="text-xs font-semibold text-white">Respaldo y Transferencia (JSON)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="exportData()" class="py-2.5 px-3 rounded-xl btn-ghost text-xs font-semibold">Exportar JSON</button>
+          <button onclick="toggleImportArea()" class="py-2.5 px-3 rounded-xl btn-ghost text-xs font-semibold">Importar JSON</button>
+        </div>
+        <textarea id="json-io-area" rows="3" placeholder="Pega aquí tu código JSON..." class="hidden w-full mt-2 p-2.5 rounded-xl bg-black/40 border border-white/10 text-[11px] font-mono text-slate-200 focus:outline-none"></textarea>
+        <button id="btn-confirm-import" onclick="importData()" class="hidden w-full py-2.5 rounded-xl btn-primary text-xs">Aplicar Respaldo</button>
+      </div>
+
+      <!-- Reinicio -->
+      <div class="pt-3 border-t border-white/[0.08]">
+        <button id="btn-reset-step1" onclick="armReset()" class="w-full py-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-300 text-xs font-semibold hover:bg-rose-500/20 transition">
+          Restablecer datos de fábrica
+        </button>
+        <button id="btn-reset-step2" onclick="hardReset()" class="hidden w-full py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">
+          Confirmar borrado definitivo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA COMPLETA DE LA APLICACIÓN                          -->
+  <!-- ========================================================= -->
+  <script>
+    const STORAGE_KEY = 'arise_modern_habit_os_v3';
+
+    const STAT_META = {
+      STR: { label: 'Fuerza', code: 'STR', desc: 'Pesas, calistenia y potencia física', color: '#F43F5E', bg: 'rgba(244,63,94,0.12)' },
+      AGI: { label: 'Agilidad', code: 'AGI', desc: 'Cardio, resistencia y movilidad', color: '#38BDF8', bg: 'rgba(56,189,248,0.12)' },
+      VIT: { label: 'Vitalidad', code: 'VIT', desc: 'Hidratación, nutrición y descanso', color: '#10B981', bg: 'rgba(16,185,129,0.12)' },
+      INT: { label: 'Inteligencia', code: 'INT', desc: 'Estudio, lectura y código', color: '#A855F7', bg: 'rgba(168,85,247,0.12)' },
+      PER: { label: 'Percepción', code: 'PER', desc: 'Enfoque, orden y finanzas', color: '#F59E0B', bg: 'rgba(245,158,11,0.12)' }
+    };
+
+    const GREED_QUOTES = {
+      idle: [
+        "¿Vas a quedarte mirando la pantalla o vas a demostrar por qué dices querer mejorar?",
+        "Tus amigos no están esperando a que tengas ganas. Muévete.",
+        "La comodidad es el impuesto que pagan los mediocres. Completa tus hábitos."
+      ],
+      progress: [
+        "Vaya, al menos sabes cumplir con lo básico. No te detengas ahora.",
+        "Nada mal, pero todavía estás lejos de ser una amenaza real en el gremio.",
+        "Sigue sumando. La codicia por mejorar es lo único que te separa del resto."
+      ],
+      perfect: [
+        "Hmph. Día perfecto. Empiezas a parecerte a alguien digno de llevar mi poder.",
+        "Impecable hoy. Mañana veremos si fue disciplina o simple suerte."
+      ],
+      penalty: [
+        "Patético. Dejaste hábitos sin terminar y perdiste tu racha. ¿Qué excusa tienes hoy?",
+        "Fallaste. Mientras tú descansabas, los demás subieron de nivel."
+      ]
+    };
+
+    const BLITZ_CHALLENGES = [
+      { task: "35 sentadillas explosivas en menos de 3 min", stat: "STR" },
+      { task: "Plancha abdominal por 90 segundos ahora mismo", stat: "VIT" },
+      { task: "60 jumping jacks a máxima velocidad", stat: "AGI" },
+      { task: "Ordena tu escritorio y bebe 1 vaso grande de agua", stat: "PER" },
+      { task: "Lee 5 páginas de un libro o artículo técnico sin distraerte", stat: "INT" }
+    ];
+
+    function createProfileData(id, name, level, streak, stats, avatarGradient) {
+      const todayStr = new Date().toLocaleDateString('en-CA');
+      // Generar historial simulado de los últimos días para que el calendario luzca vivo
+      const history = {};
+      const now = new Date();
+      for (let i = 1; i <= 10; i++) {
+        const d = new Date(now);
+        d.setDate(now.getDate() - i);
+        const key = d.toLocaleDateString('en-CA');
+        if (i % 4 === 0) {
+          history[key] = { status: 'failed', completedCount: 1, totalCount: 5, tasks: ['Hidratación 2L'], greedNote: 'Te rendiste demasiado rápido este día.' };
+        } else if (i % 3 === 0) {
+          history[key] = { status: 'partial', completedCount: 3, totalCount: 5, tasks: ['Entrenamiento de Fuerza', 'Cardio 20 min', 'Hidratación 2L'], greedNote: 'Cumpliste a medias. Te faltó ambición.' };
+        } else {
+          history[key] = { status: 'perfect', completedCount: 5, totalCount: 5, tasks: ['Entrenamiento de Fuerza', 'Cardio 20 min', 'Hidratación 2L', 'Estudio 45 min', 'Planificación'], greedNote: 'Día perfecto. Así es como se domina el sistema.' };
+        }
+      }
+
+      return {
+        id,
+        name,
+        level,
+        exp: level * 25,
+        gold: 80 + level * 15,
+        statPoints: level === 1 ? 0 : 2,
+        streak,
+        avatarGradient,
+        lastResetDate: todayStr,
+        dailyChestClaimed: false,
+        stats,
+        calendarHistory: history,
+        dailyQuests: [
+          { id: 'dq1', title: 'Entrenamiento de Fuerza (Pesas / Calistenia)', stat: 'STR', exp: 40, gold: 20, completed: false },
+          { id: 'dq2', title: 'Cardio / Movilidad activa (20 min)', stat: 'AGI', exp: 35, gold: 20, completed: false },
+          { id: 'dq3', title: 'Hidratación 2L y alimentación limpia', stat: 'VIT', exp: 30, gold: 15, completed: false },
+          { id: 'dq4', title: 'Estudio profundo / Lectura (45 min)', stat: 'INT', exp: 40, gold: 20, completed: false },
+          { id: 'dq5', title: 'Planificación del día sin distracciones', stat: 'PER', exp: 25, gold: 15, completed: false }
+        ],
+        sideQuests: [
+          { id: 'sq1', title: 'Completar 5 sesiones de entrenamiento esta semana', stat: 'STR', exp: 150, gold: 100, completed: false },
+          { id: 'sq2', title: 'Terminar módulo de estudio o proyecto personal', stat: 'INT', exp: 180, gold: 120, completed: false }
+        ],
+        shopItems: [
+          { id: 'sh1', title: '1 hora libre de videojuegos o serie', cost: 100, icon: '🎮' },
+          { id: 'sh2', title: 'Comida favorita sin culpa', cost: 250, icon: '🍔' },
+          { id: 'sh3', title: 'Escudo de descanso dominical', cost: 400, icon: '🛌' }
+        ],
+        purchaseHistory: []
+      };
+    }
+
+    function getDefaultState() {
+      const profiles = {
+        u1: createProfileData('u1', 'Ricardo', 1, 3, { STR: 12, AGI: 11, VIT: 10, INT: 13, PER: 11 }, 'from-sky-500 to-indigo-500'),
+        u2: createProfileData('u2', 'Valkyria', 12, 9, { STR: 24, AGI: 28, VIT: 22, INT: 25, PER: 21 }, 'from-purple-500 to-pink-500'),
+        u3: createProfileData('u3', 'Kael_99', 8, 5, { STR: 21, AGI: 18, VIT: 19, INT: 16, PER: 17 }, 'from-emerald-500 to-teal-500'),
+        u4: createProfileData('u4', 'NoobSlayer', 3, 1, { STR: 14, AGI: 12, VIT: 11, INT: 12, PER: 10 }, 'from-amber-500 to-orange-500')
+      };
+
+      return {
+        activeUserId: 'u1',
+        soundEnabled: true,
+        profiles,
+        raid: {
+          bossName: 'Gólem de Obsidiana',
+          hp: 1180,
+          maxHp: 1500,
+          feed: [
+            { user: 'Valkyria', action: 'completó Cardio 20 min', dmg: 45, time: 'Hace 18m' },
+            { user: 'Kael_99', action: 'completó Entrenamiento de Fuerza', dmg: 50, time: 'Hace 1h' },
+            { user: 'Ricardo', action: 'completó Estudio profundo', dmg: 40, time: 'Hace 2h' }
+          ]
+        }
+      };
+    }
+
+    let appState = loadState();
+    let currentTab = 'today';
+    let calendarViewDate = new Date();
+    let selectedCalendarDate = new Date().toLocaleDateString('en-CA');
+    let inspectedFriendId = null;
+    let blitzInterval = null;
+    let blitzSecondsLeft = 0;
+    let currentBlitz = null;
+
+    function getActiveUser() {
+      return appState.profiles[appState.activeUserId] || Object.values(appState.profiles)[0];
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.profiles || !parsed.activeUserId) return getDefaultState();
+        return parsed;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Error guardando datos:', e);
+      }
+    }
+
+    function getRequiredExp(level) {
+      return Math.floor(100 * Math.pow(1.22, level - 1));
+    }
+
+    function getRankAndTitle(level) {
+      if (level >= 50) return { rank: 'S', title: 'Soberano de la Disciplina', badgeColor: 'text-amber-300 border-amber-400/40 bg-amber-500/15' };
+      if (level >= 35) return { rank: 'A', title: 'Cazador de Élite', badgeColor: 'text-rose-300 border-rose-400/40 bg-rose-500/15' };
+      if (level >= 20) return { rank: 'B', title: 'Maestro de Constancia', badgeColor: 'text-purple-300 border-purple-400/40 bg-purple-500/15' };
+      if (level >= 10) return { rank: 'C', title: 'Atleta Consistente', badgeColor: 'text-sky-300 border-sky-400/40 bg-sky-500/15' };
+      if (level >= 5)  return { rank: 'D', title: 'Aprendiz Despierto', badgeColor: 'text-emerald-300 border-emerald-400/40 bg-emerald-500/15' };
+      return { rank: 'E', title: 'El que da el primer paso', badgeColor: 'text-sky-300 border-sky-400/30 bg-sky-500/10' };
+    }
+
+    // =========================================================
+    // SONIDO SUTIL Y MODERNO (WEB AUDIO API)
+    // =========================================================
+    let audioCtx = null;
+    function playTone(type = 'tap') {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(580, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'levelup') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq, now + i * 0.07);
+            g.gain.setValueAtTime(0.09, now + i * 0.07);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.35);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + i * 0.07);
+            o.stop(now + i * 0.07 + 0.36);
+          });
+        } else if (type === 'penalty') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(180, now);
+          osc.frequency.linearRampToValueAtTime(120, now + 0.25);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      saveState();
+      updateSoundToggleUI();
+      if (appState.soundEnabled) playTone('tap');
+    }
+
+    function updateSoundToggleUI() {
+      const btn = document.getElementById('btn-sound-toggle');
+      if (!btn) return;
+      btn.textContent = appState.soundEnabled ? 'Activado' : 'Silenciado';
+      btn.className = appState.soundEnabled
+        ? 'px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30'
+        : 'px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-slate-400 border border-white/10';
+    }
+
+    // =========================================================
+    // NOTIFICACIONES TIPO DYNAMIC ISLAND
+    // =========================================================
+    function showIslandToast(title, subtitle = '', tone = 'sky') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+
+      const dotColor = tone === 'amber' ? 'bg-amber-400' : tone === 'rose' ? 'bg-rose-500' : tone === 'emerald' ? 'bg-emerald-400' : 'bg-sky-400';
+
+      el.className = 'island-toast bg-[#181D29]/95 border border-white/15 backdrop-blur-xl rounded-full px-4 py-2.5 shadow-2xl flex items-center gap-2.5 max-w-full';
+      el.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span>
+        <div class="text-xs truncate">
+          <span class="font-semibold text-white">${title}</span>
+          ${subtitle ? `<span class="text-slate-400 ml-1">${subtitle}</span>` : ''}
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3250);
+    }
+
+    // =========================================================
+    // GREED & DESAFÍO RELÁMPAGO
+    // =========================================================
+    function updateGreedQuote(forcedMood = null) {
+      const user = getActiveUser();
+      const total = user.dailyQuests.length;
+      const done = user.dailyQuests.filter(q => q.completed).length;
+
+      let pool = GREED_QUOTES.idle;
+      if (forcedMood && GREED_QUOTES[forcedMood]) {
+        pool = GREED_QUOTES[forcedMood];
+      } else if (total > 0 && done === total) {
+        pool = GREED_QUOTES.perfect;
+      } else if (done > 0) {
+        pool = GREED_QUOTES.progress;
+      }
+
+      const quote = pool[(done + user.level) % pool.length];
+      document.getElementById('greed-quote').textContent = `"${quote}"`;
+    }
+
+    function triggerBlitzChallenge() {
+      if (blitzInterval) return;
+      currentBlitz = BLITZ_CHALLENGES[Math.floor(Math.random() * BLITZ_CHALLENGES.length)];
+      blitzSecondsLeft = 180;
+
+      document.getElementById('blitz-task-text').textContent = `${currentBlitz.task} (+2 ${currentBlitz.stat}, +40 Oro)`;
+      document.getElementById('blitz-active-bar').classList.remove('hidden');
+      document.getElementById('btn-blitz').classList.add('opacity-50', 'pointer-events-none');
+      document.getElementById('greed-quote').textContent = `"Tienes 3 minutos. Si te acobardas ahora, te quitaré 20 de oro."`;
+
+      playTone('tap');
+      updateBlitzTimerDisplay();
+
+      blitzInterval = setInterval(() => {
+        blitzSecondsLeft--;
+        updateBlitzTimerDisplay();
+        if (blitzSecondsLeft <= 0) {
+          failBlitzChallenge();
+        }
+      }, 1000);
+    }
+
+    function updateBlitzTimerDisplay() {
+      const m = String(Math.floor(blitzSecondsLeft / 60)).padStart(2, '0');
+      const s = String(blitzSecondsLeft % 60).padStart(2, '0');
+      document.getElementById('blitz-timer').textContent = `${m}:${s}`;
+    }
+
+    function completeBlitzChallenge() {
+      if (!blitzInterval || !currentBlitz) return;
+      clearInterval(blitzInterval);
+      blitzInterval = null;
+
+      const user = getActiveUser();
+      user.stats[currentBlitz.stat] += 2;
+      user.gold += 40;
+      gainExp(45);
+      dealBossDamage(user.name, `superó Desafío Relámpago`, 60);
+
+      document.getElementById('blitz-active-bar').classList.add('hidden');
+      document.getElementById('btn-blitz').classList.remove('opacity-50', 'pointer-events-none');
+      document.getElementById('greed-quote').textContent = `"Hmph, nada mal. Tienes reflejos cuando te presionan."`;
+
+      playTone('levelup');
+      showIslandToast('¡Desafío Relámpago superado!', `+2 ${currentBlitz.stat} · +40 Oro`, 'emerald');
+      saveState();
+      renderAll();
+    }
+
+    function failBlitzChallenge() {
+      clearInterval(blitzInterval);
+      blitzInterval = null;
+      const user = getActiveUser();
+      user.gold = Math.max(0, user.gold - 20);
+      document.getElementById('blitz-active-bar').classList.add('hidden');
+      document.getElementById('btn-blitz').classList.remove('opacity-50', 'pointer-events-none');
+      document.getElementById('greed-quote').textContent = `"Se acabó el tiempo. Sabía que no aguantarías la presión (-20 Oro)."`;
+      playTone('penalty');
+      showIslandToast('Tiempo agotado', '-20 Oro por rendirte', 'rose');
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================
+    // PROGRESO, NIVELES, RAID Y REINICIO DIARIO
+    // =========================================================
+    function gainExp(amount) {
+      const user = getActiveUser();
+      user.exp += amount;
+      let leveled = false;
+      let gainedLevels = 0;
+
+      while (user.exp >= getRequiredExp(user.level)) {
+        user.exp -= getRequiredExp(user.level);
+        user.level += 1;
+        user.statPoints += 3;
+        leveled = true;
+        gainedLevels += 1;
+      }
+
+      if (leveled) {
+        const info = getRankAndTitle(user.level);
+        document.getElementById('levelup-new-lvl').textContent = `Nivel ${user.level}`;
+        document.getElementById('levelup-rank-msg').textContent = `Rango ${info.rank} · ${info.title}`;
+        document.getElementById('levelup-points').textContent = `+${gainedLevels * 3} puntos`;
+        playTone('levelup');
+        openModal('modal-levelup');
+      }
+    }
+
+    function dealBossDamage(userName, actionText, dmg) {
+      appState.raid.hp = Math.max(0, appState.raid.hp - dmg);
+      appState.raid.feed.unshift({
+        user: userName,
+        action: actionText,
+        dmg,
+        time: 'Ahora'
+      });
+      if (appState.raid.feed.length > 12) appState.raid.feed.pop();
+
+      if (appState.raid.hp === 0) {
+        Object.values(appState.profiles).forEach(p => { p.gold += 300; });
+        appState.raid.maxHp += 500;
+        appState.raid.hp = appState.raid.maxHp;
+        showIslandToast('¡Jefe de Incursión derrotado!', '+300 Oro para todo el gremio', 'amber');
+      }
+    }
+
+    function recordTodayInCalendar() {
+      const user = getActiveUser();
+      const todayKey = new Date().toLocaleDateString('en-CA');
+      const total = user.dailyQuests.length;
+      const doneQuests = user.dailyQuests.filter(q => q.completed);
+      const count = doneQuests.length;
+
+      let status = 'failed';
+      let greedNote = 'Aún no has completado nada hoy.';
+      if (total > 0 && count === total) {
+        status = 'perfect';
+        greedNote = 'Día perfecto. Cumpliste cada hábito sin excusas.';
+      } else if (count > 0) {
+        status = 'partial';
+        greedNote = `Completaste ${count} de ${total}. Todavía queda trabajo pendiente.`;
+      }
+
+      user.calendarHistory[todayKey] = {
+        status,
+        completedCount: count,
+        totalCount: total,
+        tasks: doneQuests.map(q => q.title),
+        greedNote
+      };
+    }
+
+    function checkDailyReset(isSimulated = false) {
+      const user = getActiveUser();
+      const todayStr = new Date().toLocaleDateString('en-CA');
+      if (!isSimulated && user.lastResetDate === todayStr) return;
+
+      const total = user.dailyQuests.length;
+      const done = user.dailyQuests.filter(q => q.completed).length;
+
+      if (total > 0 && done < total) {
+        const lostExp = Math.min(user.exp, 25);
+        user.exp = Math.max(0, user.exp - lostExp);
+        user.streak = 0;
+        playTone('penalty');
+        updateGreedQuote('penalty');
+        showIslandToast('Racha reiniciada', `Faltaron ${total - done} hábitos (-${lostExp} EXP)`, 'rose');
+      } else if (total > 0 && done === total) {
+        user.streak += 1;
+        playTone('tap');
+        showIslandToast('¡Nuevo día iniciado!', `Racha activa: ${user.streak} días`, 'emerald');
+      }
+
+      user.dailyQuests.forEach(q => { q.completed = false; });
+      user.dailyChestClaimed = false;
+      user.lastResetDate = todayStr;
+      saveState();
+      renderAll();
+    }
+
+    function simulateNewDay() {
+      checkDailyReset(true);
+    }
+
+    // =========================================================
+    // ACCIONES DE HÁBITOS, STATS Y TIENDA
+    // =========================================================
+    function toggleDailyQuest(id) {
+      const user = getActiveUser();
+      const quest = user.dailyQuests.find(q => q.id === id);
+      if (!quest) return;
+
+      if (!quest.completed) {
+        quest.completed = true;
+        user.stats[quest.stat] += 1;
+        user.gold += quest.gold;
+        gainExp(quest.exp);
+        dealBossDamage(user.name, `completó ${quest.title}`, 35);
+        playTone('tap');
+        showIslandToast(`+1 ${quest.stat} · +${quest.exp} EXP`, `+${quest.gold} Oro`, 'sky');
+      } else {
+        quest.completed = false;
+        user.stats[quest.stat] = Math.max(1, user.stats[quest.stat] - 1);
+        user.gold = Math.max(0, user.gold - quest.gold);
+        user.exp = Math.max(0, user.exp - quest.exp);
+      }
+
+      recordTodayInCalendar();
+      updateGreedQuote();
+      saveState();
+      renderAll();
+    }
+
+    function toggleSideQuest(id) {
+      const user = getActiveUser();
+      const quest = user.sideQuests.find(q => q.id === id);
+      if (!quest || quest.completed) return;
+
+      quest.completed = true;
+      user.stats[quest.stat] += 2;
+      user.gold += quest.gold;
+      gainExp(quest.exp);
+      dealBossDamage(user.name, `logró meta: ${quest.title}`, 80);
+      playTone('levelup');
+      showIslandToast('¡Objetivo semanal logrado!', `+2 ${quest.stat} · +${quest.gold} Oro`, 'amber');
+
+      saveState();
+      renderAll();
+    }
+
+    function deleteQuest(type, id) {
+      const user = getActiveUser();
+      if (type === 'daily') {
+        user.dailyQuests = user.dailyQuests.filter(q => q.id !== id);
+        recordTodayInCalendar();
+      } else {
+        user.sideQuests = user.sideQuests.filter(q => q.id !== id);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function claimDailyChest() {
+      const user = getActiveUser();
+      const allDone = user.dailyQuests.length > 0 && user.dailyQuests.every(q => q.completed);
+      if (!allDone || user.dailyChestClaimed) return;
+
+      user.dailyChestClaimed = true;
+      user.gold += 50;
+      user.statPoints += 1;
+      gainExp(60);
+      playTone('levelup');
+      showIslandToast('¡Bono de Día Perfecto!', '+60 EXP · +50 Oro · +1 Punto', 'amber');
+      saveState();
+      renderAll();
+    }
+
+    function allocateStatPoint(statCode) {
+      const user = getActiveUser();
+      if (user.statPoints <= 0) return;
+      user.statPoints -= 1;
+      user.stats[statCode] += 1;
+      playTone('tap');
+      saveState();
+      renderAll();
+    }
+
+    function buyReward(id) {
+      const user = getActiveUser();
+      const item = user.shopItems.find(i => i.id === id);
+      if (!item) return;
+
+      if (user.gold < item.cost) {
+        playTone('penalty');
+        showIslandToast('Oro insuficiente', `Necesitas ${item.cost} Oro`, 'rose');
+        return;
+      }
+
+      user.gold -= item.cost;
+      const now = new Date();
+      user.purchaseHistory.unshift({
+        title: item.title,
+        icon: item.icon,
+        cost: item.cost,
+        date: now.toLocaleDateString([], { day: '2-digit', month: 'short' })
+      });
+      if (user.purchaseHistory.length > 20) user.purchaseHistory.pop();
+
+      playTone('tap');
+      showIslandToast(`Canjeado: ${item.icon} ${item.title}`, `-${item.cost} Oro`, 'amber');
+      saveState();
+      renderAll();
+    }
+
+    function deleteReward(id) {
+      const user = getActiveUser();
+      user.shopItems = user.shopItems.filter(i => i.id !== id);
+      saveState();
+      renderShop();
+    }
+
+    function clearHistory() {
+      const user = getActiveUser();
+      user.purchaseHistory = [];
+      saveState();
+      renderShop();
+    }
+
+    // =========================================================
+    // MULTIJUGADOR DEMO: CUENTAS, INSPECCIÓN Y RETO 1v1
+    // =========================================================
+    function switchAccount(userId) {
+      if (!appState.profiles[userId]) return;
+      appState.activeUserId = userId;
+      saveState();
+      closeModal('modal-accounts');
+      playTone('tap');
+      showIslandToast(`Perfil activo: ${getActiveUser().name}`, '', 'sky');
+      renderAll();
+    }
+
+    function handleCreateAccount(e) {
+      e.preventDefault();
+      const input = document.getElementById('new-account-name');
+      const name = input.value.trim();
+      if (!name) return;
+
+      const id = 'u_' + Date.now();
+      const gradients = ['from-cyan-500 to-blue-600', 'from-fuchsia-500 to-purple-600', 'from-emerald-500 to-teal-600', 'from-amber-500 to-red-500'];
+      const grad = gradients[Object.keys(appState.profiles).length % gradients.length];
+
+      appState.profiles[id] = createProfileData(id, name, 1, 0, { STR: 10, AGI: 10, VIT: 10, INT: 10, PER: 10 }, grad);
+      appState.activeUserId = id;
+      input.value = '';
+      saveState();
+      closeModal('modal-accounts');
+      playTone('levelup');
+      showIslandToast(`Bienvenido, ${name}`, 'Cuenta creada en el gremio', 'emerald');
+      renderAll();
+    }
+
+    function openInspectModal(friendId) {
+      const friend = appState.profiles[friendId];
+      if (!friend) return;
+      inspectedFriendId = friendId;
+      const info = getRankAndTitle(friend.level);
+
+      document.getElementById('inspect-avatar').textContent = friend.name.charAt(0).toUpperCase();
+      document.getElementById('inspect-name').textContent = friend.name;
+      document.getElementById('inspect-subtitle').textContent = `Nivel ${friend.level} · Rango ${info.rank} · ${info.title}`;
+
+      const doneToday = friend.dailyQuests.filter(q => q.completed).length;
+      document.getElementById('inspect-activity').textContent = `Completó ${doneToday}/${friend.dailyQuests.length} hábitos hoy · Racha de ${friend.streak} días`;
+
+      document.getElementById('inspect-stats-grid').innerHTML = Object.keys(STAT_META).map(k => `
+        <div class="modern-subcard p-2">
+          <div class="text-[10px] font-semibold text-slate-400">${k}</div>
+          <div class="text-sm font-bold text-white font-display mt-0.5">${friend.stats[k]}</div>
+        </div>
+      `).join('');
+
+      const duelBtn = document.getElementById('btn-duel-friend');
+      if (friend.id === appState.activeUserId) {
+        duelBtn.classList.add('hidden');
+      } else {
+        duelBtn.classList.remove('hidden');
+      }
+
+      openModal('modal-inspect');
+    }
+
+    function challengeFriend1v1() {
+      const friend = appState.profiles[inspectedFriendId];
+      if (!friend) return;
+      closeModal('modal-inspect');
+      playTone('tap');
+      document.getElementById('greed-quote').textContent = `"Así me gusta. Retaste a ${friend.name} a un duelo semanal. Más te vale no perder."`;
+      showIslandToast(`Duelo 1v1 enviado a ${friend.name}`, 'Meta: mayor EXP en 7 días', 'amber');
+    }
+
+    // =========================================================
+    // NAVEGACIÓN Y MODALES
+    // =========================================================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ['today', 'progress', 'calendar', 'guild', 'shop'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const btn = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          btn.classList.add('text-sky-400', 'bg-sky-500/10');
+          btn.classList.remove('text-slate-400');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('text-sky-400', 'bg-sky-500/10');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (tabName === 'progress') requestAnimationFrame(drawRadarChart);
+      if (tabName === 'calendar') renderCalendar();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+      if (id === 'modal-accounts') renderAccountsSwitcher();
+      if (id === 'modal-settings') {
+        updateSoundToggleUI();
+        document.getElementById('btn-reset-step1').classList.remove('hidden');
+        document.getElementById('btn-reset-step2').classList.add('hidden');
+        document.getElementById('json-io-area').classList.add('hidden');
+        document.getElementById('btn-confirm-import').classList.add('hidden');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openNewQuestModal(defaultType) {
+      document.getElementById('quest-type').value = defaultType;
+      document.getElementById('quest-title').value = '';
+      openModal('modal-new-quest');
+    }
+
+    function handleAddQuest(e) {
+      e.preventDefault();
+      const user = getActiveUser();
+      const title = document.getElementById('quest-title').value.trim();
+      const type = document.getElementById('quest-type').value;
+      const stat = document.getElementById('quest-stat').value;
+      const exp = parseInt(document.getElementById('quest-exp').value, 10) || 35;
+      const gold = parseInt(document.getElementById('quest-gold').value, 10) || 20;
+      if (!title) return;
+
+      const item = { id: 'q_' + Date.now(), title, stat, exp, gold, completed: false };
+      if (type === 'daily') {
+        user.dailyQuests.push(item);
+        recordTodayInCalendar();
+      } else {
+        user.sideQuests.push(item);
+      }
+
+      saveState();
+      renderAll();
+      closeModal('modal-new-quest');
+      playTone('tap');
+      showIslandToast('Hábito añadido', title, 'sky');
+    }
+
+    function handleAddReward(e) {
+      e.preventDefault();
+      const user = getActiveUser();
+      const title = document.getElementById('reward-title').value.trim();
+      const cost = parseInt(document.getElementById('reward-cost').value, 10) || 150;
+      const icon = document.getElementById('reward-icon').value.trim() || '☕';
+      if (!title) return;
+
+      user.shopItems.push({ id: 'sh_' + Date.now(), title, cost, icon });
+      saveState();
+      renderShop();
+      closeModal('modal-new-reward');
+      playTone('tap');
+      showIslandToast('Recompensa creada', title, 'amber');
+    }
+
+    function editPlayerName() {
+      document.getElementById('input-player-name').value = getActiveUser().name;
+      openModal('modal-edit-name');
+    }
+
+    function savePlayerName() {
+      const val = document.getElementById('input-player-name').value.trim();
+      if (val) {
+        getActiveUser().name = val;
+        saveState();
+        renderAll();
+      }
+      closeModal('modal-edit-name');
+    }
+
+    function exportData() {
+      const area = document.getElementById('json-io-area');
+      area.classList.remove('hidden');
+      document.getElementById('btn-confirm-import').classList.add('hidden');
+      area.value = JSON.stringify(appState, null, 2);
+      area.select();
+      try {
+        document.execCommand('copy');
+        showIslandToast('Respaldo copiado al portapapeles', '', 'sky');
+      } catch (e) {}
+    }
+
+    function toggleImportArea() {
+      document.getElementById('json-io-area').classList.remove('hidden');
+      document.getElementById('btn-confirm-import').classList.remove('hidden');
+      document.getElementById('json-io-area').value = '';
+    }
+
+    function importData() {
+      try {
+        const parsed = JSON.parse(document.getElementById('json-io-area').value.trim());
+        if (!parsed.profiles || !parsed.activeUserId) throw new Error('Inválido');
+        appState = parsed;
+        saveState();
+        renderAll();
+        closeModal('modal-settings');
+        playTone('levelup');
+        showIslandToast('Datos restaurados correctamente', '', 'emerald');
+      } catch (e) {
+        playTone('penalty');
+        showIslandToast('Código JSON inválido', '', 'rose');
+      }
+    }
+
+    function armReset() {
+      document.getElementById('btn-reset-step1').classList.add('hidden');
+      document.getElementById('btn-reset-step2').classList.remove('hidden');
+    }
+
+    function hardReset() {
+      appState = getDefaultState();
+      saveState();
+      renderAll();
+      closeModal('modal-settings');
+      playTone('penalty');
+      showIslandToast('Aplicación restablecida', '', 'rose');
+    }
+
+    // =========================================================
+    // RENDERIZADO DE CADA VISTA
+    // =========================================================
+    function renderHeader() {
+      const user = getActiveUser();
+      const info = getRankAndTitle(user.level);
+
+      document.getElementById('header-player-name').textContent = user.name;
+      document.getElementById('header-level').textContent = user.level;
+      document.getElementById('header-rank').textContent = info.rank;
+      document.getElementById('header-gold').textContent = user.gold;
+
+      const avatar = document.getElementById('header-avatar');
+      avatar.textContent = user.name.charAt(0).toUpperCase();
+      avatar.className = `w-7 h-7 rounded-full bg-gradient-to-tr ${user.avatarGradient || 'from-sky-500 to-indigo-500'} flex items-center justify-center text-xs font-bold text-white`;
+    }
+
+    function renderToday() {
+      const user = getActiveUser();
+      const now = new Date();
+      document.getElementById('today-date-label').textContent = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+      document.getElementById('today-streak').textContent = user.streak;
+
+      const total = user.dailyQuests.length;
+      const done = user.dailyQuests.filter(q => q.completed).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('daily-ring-pct').textContent = `${pct}%`;
+      document.getElementById('daily-fraction').textContent = `${done}/${total}`;
+
+      const circumference = 163.36;
+      const offset = circumference - (pct / 100) * circumference;
+      document.getElementById('daily-ring-circle').style.strokeDashoffset = offset;
+
+      const dot = document.getElementById('quest-dot');
+      if (done < total) dot.classList.remove('hidden');
+      else dot.classList.add('hidden');
+
+      const dailyList = document.getElementById('daily-quests-list');
+      if (total === 0) {
+        dailyList.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No tienes hábitos diarios. Crea el primero con "+ Nuevo".</div>`;
+      } else {
+        dailyList.innerHTML = user.dailyQuests.map(q => {
+          const meta = STAT_META[q.stat] || STAT_META.STR;
+          return `
+            <div class="modern-subcard p-3 flex items-center justify-between gap-3 ${q.completed ? 'opacity-70 bg-white/[0.015]' : ''}">
+              <button onclick="toggleDailyQuest('${q.id}')" class="flex items-center gap-3 flex-1 text-left min-w-0">
+                <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 transition-all ${q.completed ? 'bg-sky-400 border-sky-400 text-slate-950 font-bold' : 'border-slate-600 bg-transparent'}">
+                  ${q.completed ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs sm:text-sm font-medium leading-snug ${q.completed ? 'line-through text-slate-400' : 'text-white'}">
+                    ${q.title}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-semibold">
+                    <span class="px-2 py-0.5 rounded-full" style="background:${meta.bg}; color:${meta.color}">+1 ${q.stat}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white/[0.05] text-slate-300">+${q.exp} EXP</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300">+${q.gold} Oro</span>
+                  </div>
+                </div>
+              </button>
+              <button onclick="deleteQuest('daily', '${q.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-white/5 text-xs shrink-0" title="Eliminar">
+                ✕
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const chestBox = document.getElementById('daily-chest-container');
+      const chestClaimed = document.getElementById('daily-chest-claimed');
+      if (total > 0 && done === total) {
+        if (user.dailyChestClaimed) {
+          chestBox.classList.add('hidden');
+          chestClaimed.classList.remove('hidden');
+        } else {
+          chestBox.classList.remove('hidden');
+          chestClaimed.classList.add('hidden');
+        }
+      } else {
+        chestBox.classList.add('hidden');
+        chestClaimed.classList.add('hidden');
+      }
+
+      const sideList = document.getElementById('side-quests-list');
+      if (user.sideQuests.length === 0) {
+        sideList.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">Sin objetivos semanales activos.</div>`;
+      } else {
+        sideList.innerHTML = user.sideQuests.map(q => {
+          const meta = STAT_META[q.stat] || STAT_META.INT;
+          return `
+            <div class="modern-subcard p-3 flex items-center justify-between gap-3 ${q.completed ? 'opacity-65' : ''}">
+              <button onclick="toggleSideQuest('${q.id}')" ${q.completed ? 'disabled' : ''} class="flex items-center gap-3 flex-1 text-left min-w-0">
+                <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${q.completed ? 'bg-amber-400 border-amber-400 text-slate-950 font-bold' : 'border-slate-600'}">
+                  ${q.completed ? '★' : ''}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="text-xs sm:text-sm font-medium leading-snug ${q.completed ? 'line-through text-slate-400' : 'text-white'}">${q.title}</div>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-1.5 text-[10px] font-semibold">
+                    <span class="px-2 py-0.5 rounded-full" style="background:${meta.bg}; color:${meta.color}">+2 ${q.stat}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-white/[0.05] text-slate-300">+${q.exp} EXP</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300">+${q.gold} Oro</span>
+                  </div>
+                </div>
+              </button>
+              <button onclick="deleteQuest('side', '${q.id}')" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-white/5 text-xs shrink-0">✕</button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderProgress() {
+      const user = getActiveUser();
+      const reqExp = getRequiredExp(user.level);
+      const info = getRankAndTitle(user.level);
+
+      document.getElementById('profile-name').textContent = user.name;
+      document.getElementById('profile-title').textContent = info.title;
+      document.getElementById('profile-level').textContent = user.level;
+      document.getElementById('profile-streak').textContent = user.streak;
+      document.getElementById('profile-rank').textContent = info.rank;
+
+      document.getElementById('profile-exp').textContent = user.exp;
+      document.getElementById('profile-exp-req').textContent = reqExp;
+      const pct = Math.min(100, Math.round((user.exp / reqExp) * 100));
+      document.getElementById('exp-bar').style.width = `${pct}%`;
+
+      document.getElementById('stat-points').textContent = user.statPoints;
+      const maxVal = Math.max(30, ...Object.values(user.stats));
+
+      document.getElementById('stats-list').innerHTML = Object.keys(STAT_META).map(key => {
+        const meta = STAT_META[key];
+        const val = user.stats[key];
+        const barPct = Math.min(100, Math.round((val / maxVal) * 100));
+
+        return `
+          <div class="modern-subcard p-3 flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full" style="background:${meta.color}"></span>
+                  <span class="text-xs font-bold text-white">${meta.label}</span>
+                  <span class="text-[10px] font-semibold text-slate-400">${meta.code}</span>
+                </div>
+                <span class="text-sm font-extrabold font-display text-white">${val}</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden mb-1">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${barPct}%; background:${meta.color}"></div>
+              </div>
+              <div class="text-[11px] text-slate-400 truncate">${meta.desc}</div>
+            </div>
+
+            ${user.statPoints > 0 ? `
+              <button onclick="allocateStatPoint('${key}')" class="w-8 h-8 rounded-xl btn-primary text-sm font-bold flex items-center justify-center shrink-0">+</button>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      drawRadarChart();
+    }
+
+    function drawRadarChart() {
+      const canvas = document.getElementById('radar-canvas');
+      if (!canvas) return;
+      const user = getActiveUser();
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const cx = rect.width / 2;
+      const cy = rect.height / 2 + 4;
+      const radius = Math.min(cx, cy) - 34;
+
+      const keys = ['STR', 'AGI', 'VIT', 'INT', 'PER'];
+      const values = keys.map(k => user.stats[k]);
+      const maxVal = Math.max(25, ...values);
+
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      for (let lvl = 1; lvl <= 4; lvl++) {
+        const r = (radius / 4) * lvl;
+        ctx.beginPath();
+        keys.forEach((_, i) => {
+          const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+          const x = cx + r * Math.cos(angle);
+          const y = cy + r * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = lvl === 4 ? 'rgba(255,255,255,0.16)' : 'rgba(255,255,255,0.07)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      keys.forEach((key, i) => {
+        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        const x = cx + radius * Math.cos(angle);
+        const y = cy + radius * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(x, y);
+        ctx.strokeStyle = 'rgba(255,255,255,0.07)';
+        ctx.stroke();
+
+        const lx = cx + (radius + 20) * Math.cos(angle);
+        const ly = cy + (radius + 20) * Math.sin(angle);
+
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#94A3B8';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${key} ${user.stats[key]}`, lx, ly);
+      });
+
+      ctx.beginPath();
+      keys.forEach((key, i) => {
+        const ratio = Math.min(1, user.stats[key] / maxVal);
+        const r = Math.max(14, radius * ratio);
+        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.fill();
+      ctx.strokeStyle = '#38BDF8';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      keys.forEach((key, i) => {
+        const ratio = Math.min(1, user.stats[key] / maxVal);
+        const r = Math.max(14, radius * ratio);
+        const angle = (Math.PI * 2 * i) / 5 - Math.PI / 2;
+        const x = cx + r * Math.cos(angle);
+        const y = cy + r * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+      });
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarViewDate.setMonth(calendarViewDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function selectCalendarDay(dateKey) {
+      selectedCalendarDate = dateKey;
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const user = getActiveUser();
+      const year = calendarViewDate.getFullYear();
+      const month = calendarViewDate.getMonth();
+
+      const monthName = calendarViewDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+      document.getElementById('calendar-month-label').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+      const firstDay = new Date(year, month, 1);
+      let startWeekday = firstDay.getDay() - 1;
+      if (startWeekday < 0) startWeekday = 6;
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = new Date().toLocaleDateString('en-CA');
+
+      let html = '';
+      for (let i = 0; i < startWeekday; i++) {
+        html += `<div class="aspect-square"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dateObj = new Date(year, month, d);
+        const key = dateObj.toLocaleDateString('en-CA');
+        const entry = user.calendarHistory[key];
+        const isSelected = key === selectedCalendarDate;
+        const isToday = key === todayKey;
+
+        let cellStyle = 'bg-white/[0.03] text-slate-400 border-transparent';
+        if (entry) {
+          if (entry.status === 'perfect') cellStyle = 'bg-sky-400 text-slate-950 font-bold border-sky-300';
+          else if (entry.status === 'partial') cellStyle = 'bg-sky-500/25 text-sky-200 font-semibold border-sky-400/30';
+          else if (entry.status === 'failed') cellStyle = 'bg-rose-500/25 text-rose-200 font-semibold border-rose-400/30';
+        }
+
+        html += `
+          <button onclick="selectCalendarDay('${key}')" class="aspect-square rounded-xl border text-xs flex items-center justify-center transition ${cellStyle} ${isSelected ? 'ring-2 ring-white scale-105' : ''} ${isToday && !entry ? 'border-sky-400/50 text-white' : ''}">
+            ${d}
+          </button>
+        `;
+      }
+
+      document.getElementById('calendar-grid').innerHTML = html;
+
+      // Render detalle del día seleccionado
+      const entry = user.calendarHistory[selectedCalendarDate];
+      const formattedDate = new Date(selectedCalendarDate + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'short' });
+      document.getElementById('selected-day-title').textContent = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+
+      const badge = document.getElementById('selected-day-badge');
+      const greedEl = document.getElementById('selected-day-greed');
+      const tasksEl = document.getElementById('selected-day-tasks');
+
+      if (!entry) {
+        badge.textContent = 'Sin actividad';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/[0.06] text-slate-400';
+        greedEl.textContent = '"Día en blanco. No hay nada que presumir aquí."';
+        tasksEl.innerHTML = `<div class="text-slate-500 italic">No hay hábitos registrados en esta fecha.</div>`;
+      } else {
+        if (entry.status === 'perfect') {
+          badge.textContent = `Perfecto (${entry.completedCount}/${entry.totalCount})`;
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-300';
+        } else if (entry.status === 'partial') {
+          badge.textContent = `Parcial (${entry.completedCount}/${entry.totalCount})`;
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300';
+        } else {
+          badge.textContent = `Fallido (${entry.completedCount}/${entry.totalCount})`;
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/20 text-rose-300';
+        }
+        greedEl.textContent = `"${entry.greedNote}"`;
+        tasksEl.innerHTML = entry.tasks.length > 0
+          ? entry.tasks.map(t => `<div class="flex items-center gap-2 py-1 px-2.5 rounded-lg bg-white/[0.03]"><span class="text-emerald-400">✓</span><span>${t}</span></div>`).join('')
+          : `<div class="text-slate-500 italic">0 hábitos completados.</div>`;
+      }
+    }
+
+    function renderGuild() {
+      const raid = appState.raid;
+      document.getElementById('boss-hp').textContent = raid.hp;
+      document.getElementById('boss-max-hp').textContent = raid.maxHp;
+      const hpPct = Math.max(0, Math.min(100, Math.round((raid.hp / raid.maxHp) * 100)));
+      document.getElementById('boss-hp-bar').style.width = `${hpPct}%`;
+
+      document.getElementById('raid-feed').innerHTML = raid.feed.map(item => `
+        <div class="flex items-center justify-between py-1 px-2.5 rounded-lg bg-white/[0.025]">
+          <span class="truncate pr-2"><strong class="text-white">${item.user}</strong> ${item.action}</span>
+          <span class="text-rose-400 font-semibold shrink-0">-${item.dmg} HP</span>
+        </div>
+      `).join('');
+
+      const sortedUsers = Object.values(appState.profiles).sort((a, b) => {
+        if (b.level !== a.level) return b.level - a.level;
+        return b.exp - a.exp;
+      });
+
+      document.getElementById('leaderboard-list').innerHTML = sortedUsers.map((p, idx) => {
+        const info = getRankAndTitle(p.level);
+        const isMe = p.id === appState.activeUserId;
+        const totalStats = Object.values(p.stats).reduce((acc, v) => acc + v, 0);
+
+        return `
+          <button onclick="openInspectModal('${p.id}')" class="w-full modern-subcard p-3 flex items-center justify-between gap-3 text-left ${isMe ? 'border-sky-400/40 bg-sky-500/[0.06]' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-6 text-center text-xs font-bold ${idx === 0 ? 'text-amber-300' : 'text-slate-400'}">#${idx + 1}</div>
+              <div class="w-9 h-9 rounded-full bg-gradient-to-tr ${p.avatarGradient || 'from-sky-500 to-indigo-500'} flex items-center justify-center text-xs font-bold text-white shrink-0">
+                ${p.name.charAt(0).toUpperCase()}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs sm:text-sm font-bold text-white truncate">${p.name}</span>
+                  ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold">Tú</span>' : ''}
+                </div>
+                <div class="text-[11px] text-slate-400">Nv. ${p.level} · 🔥 ${p.streak}d · Poder ${totalStats}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl border text-xs font-extrabold font-display shrink-0 ${info.badgeColor}">
+              ${info.rank}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderShop() {
+      const user = getActiveUser();
+      document.getElementById('shop-gold-display').textContent = user.gold;
+
+      const list = document.getElementById('shop-items-list');
+      if (user.shopItems.length === 0) {
+        list.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">No hay recompensas configuradas.</div>`;
+      } else {
+        list.innerHTML = user.shopItems.map(item => {
+          const canAfford = user.gold >= item.cost;
+          return `
+            <div class="modern-subcard p-3 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3 min-w-0 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-white/[0.05] flex items-center justify-center text-xl shrink-0">${item.icon}</div>
+                <div class="min-w-0">
+                  <div class="text-xs sm:text-sm font-semibold text-white truncate">${item.title}</div>
+                  <div class="text-xs font-semibold text-amber-300 mt-0.5">${item.cost} Oro</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="buyReward('${item.id}')" class="px-3 py-2 rounded-xl text-xs font-semibold transition ${canAfford ? 'btn-amber' : 'bg-white/[0.04] text-slate-500 border border-white/[0.06]'}">
+                  Canjear
+                </button>
+                <button onclick="deleteReward('${item.id}')" class="p-1.5 text-slate-500 hover:text-rose-400 text-xs">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const histEl = document.getElementById('purchase-history-list');
+      if (user.purchaseHistory.length === 0) {
+        histEl.innerHTML = `<div class="text-slate-500 italic py-2 text-center">Sin canjes recientes.</div>`;
+      } else {
+        histEl.innerHTML = user.purchaseHistory.map(h => `
+          <div class="flex items-center justify-between py-1.5 px-3 rounded-xl bg-white/[0.025]">
+            <span class="truncate pr-2">${h.icon} ${h.title}</span>
+            <span class="text-[11px] text-amber-300 font-medium shrink-0">-${h.cost} · ${h.date}</span>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderAccountsSwitcher() {
+      const list = document.getElementById('accounts-switcher-list');
+      list.innerHTML = Object.values(appState.profiles).map(p => {
+        const isActive = p.id === appState.activeUserId;
+        const info = getRankAndTitle(p.level);
+        return `
+          <button onclick="switchAccount('${p.id}')" class="w-full modern-subcard p-3 flex items-center justify-between text-left ${isActive ? 'border-sky-400/50 bg-sky-500/10' : ''}">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-tr ${p.avatarGradient || 'from-sky-500 to-indigo-500'} flex items-center justify-center text-xs font-bold text-white">
+                ${p.name.charAt(0).toUpperCase()}
+              </div>
+              <div>
+                <div class="text-xs font-bold text-white">${p.name}</div>
+                <div class="text-[11px] text-slate-400">Nivel ${p.level} · Rango ${info.rank}</div>
+              </div>
+            </div>
+            ${isActive ? '<span class="text-xs font-semibold text-sky-400">Activo</span>' : '<span class="text-xs text-slate-500">Entrar →</span>'}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderToday();
+      renderProgress();
+      renderCalendar();
+      renderGuild();
+      renderShop();
+    }
+
+    function updateMidnightTimer() {
+      const now = new Date();
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0);
+      const diff = midnight - now;
+      if (diff <= 1000) checkDailyReset(false);
+
+      const h = String(Math.floor(diff / (1000 * 60 * 60))).padStart(2, '0');
+      const m = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, '0');
+      const s = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+      const el = document.getElementById('midnight-timer');
+      if (el) el.textContent = `${h}:${m}:${s}`;
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentTab === 'progress') drawRadarChart();
+    });
+
+    window.onload = function () {
+      checkDailyReset(false);
+      recordTodayInCalendar();
+      updateGreedQuote();
+      renderAll();
+      updateMidnightTimer();
+      setInterval(updateMidnightTimer, 1000);
+    };
+  </script>
+</body>
+</html>
